@@ -83,7 +83,7 @@ global statsHist := Map("cpu", [], "ram", [], "gpu", [], "temp", [], "down", [],
 global claudePct := "", claudeWeek := "", claudeReset := "", claudeWeekReset := "", claudeTxt := "", claudeReq := 0, claudeStep := "", claudeAt := 0
 for dll in ["pdh", "wlanapi", "setupapi"]
     DllCall("LoadLibrary", "Str", dll, "Ptr")
-global gpuName := GpuName(), diskNoPwsh := false
+global gpuName := DetectGpu(), diskNoPwsh := false
 global claudeKickAt := 0, claudeKickPid := 0
 ; carte Claude : seulement si Claude Code est installe et connecte (claude=non dans config.ini pour la cacher)
 global claudeOn := IniRead(cfgFile, "options", "claude", "auto") != "non" && FileExist(EnvGet("USERPROFILE") "\.claude\.credentials.json")
@@ -101,7 +101,7 @@ StatsVisible()
 }
 
 ; nom court de la carte graphique (la dediee si il y en a une)
-GpuName()
+DetectGpu()
 {
     best := ""
     try for v in ComObjGet("winmgmts:").ExecQuery("SELECT Name FROM Win32_VideoController")
